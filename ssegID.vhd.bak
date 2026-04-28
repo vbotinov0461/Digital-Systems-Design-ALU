@@ -1,0 +1,24 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.std_logic_unsigned.all;
+
+entity ssegID is
+    port (id  : in std_logic_vector(3 downto 0);
+   		 neg : out std_logic;
+   		 leds : out std_logic_vector(0 to 6));
+end ssegID;
+
+architecture Behavior of ssegID is
+begin
+    process (id)
+    begin
+   	 case id is          	 -- abcdefg
+   		 when "0000" => leds <= "1111110";
+   		 when "0001" => leds <= "0110000";
+   		 when "0100" => leds <= "0110011";    
+   		 when "0101" => leds <= "1011011";
+   		 when "0110" => leds <= "1011111";
+   		 when others => leds <= "1001111";
+   	 end case;
+    end process;
+end Behavior;
